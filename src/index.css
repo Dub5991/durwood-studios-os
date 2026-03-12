@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply h-full w-full overflow-hidden bg-obsidian text-marble antialiased;
+  }
+
+  /* iOS safe areas */
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #8B6914; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    height: 28px;
+    touch-action: manipulation;
+  }
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 3px;
+    background: #2a2a3a;
+    border-radius: 2px;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: #C9A84C;
+    margin-top: -9.5px;
+    box-shadow: 0 0 8px rgba(201, 168, 76, 0.3);
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.25);
+    color: #F0EBE2;
+  }
+
+  /* Prevent iOS zoom on input focus */
+  @media screen and (max-width: 768px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+}
+
+@layer components {
+  .vault-card {
+    @apply bg-surface border border-border rounded-vault p-4 transition-all duration-200;
+  }
+  .vault-card:hover {
+    @apply border-border-gold shadow-gold;
+  }
+
+  .module-header {
+    @apply font-display text-lg tracking-widest text-gold uppercase;
+  }
+
+  .section-label {
+    @apply font-display text-[10px] tracking-[0.3em] text-marble-dim uppercase;
+  }
+
+  .gold-rule {
+    @apply h-px bg-gradient-to-r from-transparent via-gold-dark to-transparent my-4;
+  }
+
+  .btn-gold {
+    @apply px-4 py-2 font-display text-xs tracking-[0.2em] uppercase
+           bg-gold-dim text-gold border border-gold-dark rounded-vault
+           transition-all duration-200 cursor-pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-gold:hover {
+    @apply bg-gold-dark border-gold shadow-gold text-gold-light;
+  }
+  .btn-gold:disabled {
+    @apply opacity-30 cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 font-mono text-[11px] text-marble-dim
+           border border-border rounded-vault transition-all duration-200 cursor-pointer bg-transparent;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-ghost:hover {
+    @apply border-border-gold text-gold;
+  }
+
+  .btn-danger {
+    @apply px-3 py-1.5 font-mono text-[11px] text-crimson-bright
+           border border-crimson rounded-vault transition-all duration-200 cursor-pointer bg-transparent;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-danger:hover {
+    @apply bg-crimson border-crimson-bright;
+  }
+
+  .btn-icon {
+    @apply w-9 h-9 flex items-center justify-center text-marble-dim
+           rounded-vault transition-colors duration-150 cursor-pointer bg-transparent border-0;
+  }
+  .btn-icon:hover {
+    @apply text-gold bg-gold-dim;
+  }
+
+  .vault-input {
+    @apply w-full px-3 py-2 bg-deep border border-border rounded-vault
+           font-mono text-sm text-marble placeholder-marble-dim
+           outline-none transition-colors duration-200;
+  }
+  .vault-input:focus {
+    @apply border-gold-dark shadow-gold;
+  }
+
+  .vault-select {
+    @apply w-full px-3 py-2 bg-deep border border-border rounded-vault
+           font-mono text-sm text-marble
+           outline-none transition-colors duration-200 cursor-pointer
+           appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' fill='none' stroke='%237A756E' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+  }
+
+  .form-label {
+    @apply font-display text-[10px] tracking-[0.2em] text-marble-dim uppercase mb-1 block;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-1;
+  }
+
+  .entity-tag {
+    @apply inline-flex items-center px-2 py-0.5 rounded-vault
+           font-mono text-[10px] tracking-wider uppercase;
+  }
+
+  .vault-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-3;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  .vault-modal {
+    @apply bg-panel border border-border rounded-vault p-4 shadow-modal
+           max-h-[85vh] overflow-y-auto w-full;
+    min-width: 0;
+    max-width: 640px;
+  }
+  @media (min-width: 480px) {
+    .vault-modal { @apply p-6; min-width: 420px; }
+  }
+
+  .vault-drawer {
+    @apply fixed top-0 right-0 h-full bg-panel border-l border-border
+           shadow-modal z-50 overflow-y-auto w-full;
+    max-width: 380px;
+  }
+  @media (max-width: 480px) {
+    .vault-drawer { max-width: 100%; }
+  }
+
+  .data-table {
+    @apply w-full text-sm font-mono;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .data-table th {
+    @apply px-3 py-2 text-left text-[10px] tracking-[0.2em] uppercase
+           text-gold font-display bg-deep border-b border-border sticky top-0 z-10;
+  }
+  .data-table td {
+    @apply px-3 py-2 text-marble-dim border-b border-border/50;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-surface;
+  }
+  .data-table tbody tr:hover td {
+    @apply text-marble;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2 px-3 py-2.5 rounded-vault
+           font-display text-[11px] tracking-[0.15em] uppercase
+           text-marble-dim transition-all duration-200 cursor-pointer;
+    min-height: 44px;
+  }
+  .nav-item.active {
+    @apply text-gold bg-gold-dim border border-gold-dark;
+  }
+  .nav-item:hover:not(.active) {
+    @apply text-marble bg-surface;
+  }
+
+  .stat-value {
+    @apply font-mono text-xl text-marble leading-none;
+  }
+
+  .stat-label {
+    @apply font-display text-[10px] tracking-[0.3em] text-marble-dim uppercase mt-1;
+  }
+
+  .health-bar {
+    @apply h-[3px] rounded-full;
+    min-width: 56px;
+  }
+
+  .chart-grid-line {
+    @apply stroke-border;
+    stroke-width: 0.5;
+    stroke-dasharray: 2 4;
+  }
+
+  .chart-axis {
+    @apply stroke-border;
+    stroke-width: 1;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 3px; }
+
+  /* Mobile sidebar overlay */
+  .mobile-sidebar-overlay {
+    @apply fixed inset-0 z-40;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Mobile bottom nav */
+  .mobile-bottom-nav {
+    @apply flex items-center justify-around bg-deep border-t border-border/50 shrink-0;
+    padding-bottom: env(safe-area-inset-bottom);
+    min-height: 56px;
+  }
+
+  .mobile-nav-btn {
+    @apply flex flex-col items-center justify-center gap-0.5 py-1.5 px-2
+           text-marble-dim transition-colors;
+    min-width: 56px;
+    min-height: 48px;
+  }
+  .mobile-nav-btn.active {
+    @apply text-gold;
+  }
+
+  /* Responsive data table */
+  @media (max-width: 768px) {
+    .data-table th, .data-table td {
+      @apply px-2 py-1.5 text-[10px];
+    }
+    .data-table th { @apply text-[8px]; }
+    .vault-card { @apply p-3; }
+    .stat-value { @apply text-base; }
+    .module-header { @apply text-base; }
+  }
+
+  /* Horizontal scroll hint on tables */
+  .table-scroll-container {
+    @apply overflow-x-auto -mx-3 px-3;
+    -webkit-overflow-scrolling: touch;
+  }
+}

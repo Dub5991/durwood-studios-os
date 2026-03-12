@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+build-output/
+app-dist/
+.DS_Store
+*.local
+.env
+.env.*
+*.dsw
+durwood_vault_*.json
+durwood_ledger_*.csv
+build.log
